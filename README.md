@@ -10,6 +10,14 @@ Dafür entwickeln und vergleichen wir fünf unterschiedliche Machine-Learning-Mo
 
 Wir haben uns bewusst auf **Italien** beschränkt, um das Projekt überschaubar zu halten und die verschiedenen Modelle auf einer gemeinsamen Datengrundlage vergleichen zu können.
 
+### Interaktive Website
+
+Die Ergebnisse lassen sich auf unserer zweisprachigen Website (DE/EN) interaktiv erkunden – mit Risikokarte, Modellvergleich und Methodik:
+
+**https://wildfireforecast.github.io/wildfire-prediction/**
+
+Die Karte zeigt historische Modellvorhersagen auf den Test-Samples 2021–2022 und ist keine operative Echtzeit-Waldbrandwarnung. Quellcode und Dokumentation: [`website/`](website/README.md).
+
 ## 1. Datenquellen
 
 ### Waldbrand- und Umweltdaten
