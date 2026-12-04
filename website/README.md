@@ -125,11 +125,7 @@ E2E-Tests bauen die Seite und starten `vite preview` automatisch. Sie verwenden 
 
 Die Website ist eine rein statische Seite (`dist/`) mit relativen Pfaden und Hash-Routing; sie funktioniert unter jedem Unterpfad (getestet unter `/wildfire-prediction/`).
 
-Ein Workflow liegt **vorbereitet, aber nicht aktiv** unter `website/deploy/github-pages.yml`. Aktivierung (nur nach Freigabe):
-
-1. `mkdir -p .github/workflows && cp website/deploy/github-pages.yml .github/workflows/`
-2. GitHub → *Settings → Pages → Source: GitHub Actions*
-3. committen und pushen.
+Die Website wird automatisch über `.github/workflows/deploy-website.yml` veröffentlicht, sobald Änderungen in `website/` auf `main` gepusht werden (oder manuell über *Actions → Run workflow*): **https://wildfireforecast.github.io/wildfire-prediction/**. Voraussetzung: *Settings → Pages → Source: GitHub Actions*. `website/deploy/github-pages.yml` ist die ursprüngliche Vorlage.
 
 Der Workflow führt `npm ci`, `npm test` und `npm run build` aus und verwendet die versionierten Daten in `public/data/` (der Python-Export wird in CI nicht ausgeführt).
 
@@ -154,7 +150,6 @@ Diese Punkte werden auf der Website selbst erklärt:
 ## Bekannte offene Punkte
 
 * **Teammitglieder:** In `src/config/site.ts` (`team`) eingetragen; im Projektbericht stehen sie bisher nur als Platzhalter.
-* **Institution:** `site.institution` übernimmt die Angabe aus dem Projektbericht; bitte vor einer Veröffentlichung prüfen.
 * **Lizenz:** Das Repository enthält keine Lizenzdatei. Die Lizenz des Mesogeos-Datensatzes sollte vor einer öffentlichen Veröffentlichung geprüft und genannt werden.
 
 ## Lizenzen und Quellen
