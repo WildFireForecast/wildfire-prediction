@@ -1,0 +1,363 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------
+   Design tokens
+   Dark mode is the primary design. Light mode is its own selection of
+   steps (warm paper neutrals, deeper fire tones for contrast), not an
+   inversion.
+   ------------------------------------------------------------------ */
+:root {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius: 14px;
+  --nav-h: 64px;
+  --fs-scale: 1;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #06070a;
+  --bg-2: #0a0c11;
+  --surface: #0f1218;
+  --surface-2: #151922;
+  --surface-3: #1c212c;
+  --glass: rgba(18, 21, 28, 0.66);
+  --line: rgba(255, 255, 255, 0.075);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --fg: #f3f4f6;
+  --fg-2: #c9ced8;
+  --muted: #8f97a6;
+  --faint: #5d6472;
+  --fire: #ff5b1f;
+  --fire-2: #ff7a3d;
+  --amber: #ffb020;
+  --fire-ink: #ff8a57;
+  --fire-soft: rgba(255, 91, 31, 0.12);
+  --ok: #34c77b;
+  --bad: #ff5468;
+  --info: #5aa9ff;
+  --glow: rgba(255, 91, 31, 0.28);
+  --grid: rgba(255, 255, 255, 0.06);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 20px 60px -20px rgba(0, 0, 0, 0.7);
+
+  /* Model family series (validated categorical slots, dark steps) */
+  --s-logistic: #338ced;
+  --s-xgboost: #00a888;
+  --s-lstm: #e76624;
+  --s-transformer: #9887ef;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f5f1;
+  --bg-2: #efede7;
+  --surface: #ffffff;
+  --surface-2: #f8f7f4;
+  --surface-3: #eeece6;
+  --glass: rgba(255, 255, 255, 0.72);
+  --line: rgba(17, 20, 28, 0.08);
+  --line-2: rgba(17, 20, 28, 0.16);
+  --fg: #0d0f14;
+  --fg-2: #2c313b;
+  --muted: #5d6471;
+  --faint: #8a909b;
+  --fire: #e2480f;
+  --fire-2: #f0621f;
+  --amber: #b86e00;
+  --fire-ink: #c23d0b;
+  --fire-soft: rgba(226, 72, 15, 0.08);
+  --ok: #138a4f;
+  --bad: #d42a43;
+  --info: #1f6fd1;
+  --glow: rgba(226, 72, 15, 0.16);
+  --grid: rgba(17, 20, 28, 0.07);
+  --shadow: 0 1px 2px rgba(17, 20, 28, 0.04), 0 18px 50px -24px rgba(17, 20, 28, 0.25);
+
+  --s-logistic: #257de0;
+  --s-xgboost: #00876f;
+  --s-lstm: #e2581a;
+  --s-transformer: #6a4ce2;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-glass: var(--glass);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-fire: var(--fire);
+  --color-fire-2: var(--fire-2);
+  --color-fire-ink: var(--fire-ink);
+  --color-fire-soft: var(--fire-soft);
+  --color-amber: var(--amber);
+  --color-ok: var(--ok);
+  --color-bad: var(--bad);
+  --color-info: var(--info);
+}
+
+html {
+  font-size: calc(16px * var(--fs-scale));
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+html.presenting {
+  --fs-scale: 1.14;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
+}
+
+::selection {
+  background: var(--fire);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fire);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Display type */
+.display {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.text-gradient-fire {
+  background: linear-gradient(100deg, var(--amber) 0%, var(--fire) 55%, var(--fire-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glass surface used for floating panels on top of the map */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--line);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hairline {
+  border-color: var(--line);
+}
+
+/* Subtle grain + vignette for cinematic sections */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+.dot-grid {
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Range inputs (timeline, threshold, filters) */
+input[type="range"].range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    var(--fire) 0%,
+    var(--fire) var(--pct, 50%),
+    var(--line-2) var(--pct, 50%),
+    var(--line-2) 100%
+  );
+}
+input[type="range"].range::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line-2);
+}
+input[type="range"].range::-moz-range-progress {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--fire);
+}
+input[type="range"].range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--fire);
+  box-shadow: 0 0 0 4px var(--fire-soft);
+  transition: transform 0.15s var(--ease-out);
+}
+input[type="range"].range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--fire);
+}
+input[type="range"].range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+/* MapLibre chrome harmonised with the design */
+.maplibregl-ctrl-attrib {
+  background: var(--glass) !important;
+  color: var(--muted) !important;
+  font-size: 10px !important;
+  border-radius: 8px 0 0 0;
+}
+.maplibregl-ctrl-attrib a {
+  color: var(--fg-2) !important;
+}
+.maplibregl-ctrl-attrib-button {
+  filter: var(--attrib-filter, none);
+}
+:root[data-theme="dark"] .maplibregl-ctrl-attrib-button {
+  --attrib-filter: invert(1);
+}
+.maplibregl-canvas:focus-visible {
+  outline: 2px solid var(--fire);
+  outline-offset: -2px;
+}
+
+/* Scrollbars */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.pulse-ring {
+  animation: pulse-ring 2.4s var(--ease-out) infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+  border-radius: 10px;
+}
+
+/* Dual range (score filter): only the thumbs are interactive */
+.dual-range::-webkit-slider-runnable-track {
+  background: transparent;
+  height: 24px;
+}
+.dual-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--fg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  cursor: grab;
+}
+.dual-range::-moz-range-track {
+  background: transparent;
+}
+.dual-range::-moz-range-thumb {
+  pointer-events: auto;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--fg);
+  cursor: grab;
+}
+.dual-range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--fire);
+  outline-offset: 2px;
+}
+
+/* maplibre-gl.css is unlayered and sets .maplibregl-map { position: relative },
+   which would beat Tailwind's layered `absolute` utility and collapse map containers. */
+.maplibregl-map.absolute {
+  position: absolute;
+}

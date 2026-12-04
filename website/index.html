@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>WildFireForecast – Predicting Risk. Protecting Tomorrow.</title>
+    <meta name="description" content="WildFireForecast: Machine-Learning-Forschungsprojekt zur Vorhersage von Waldbrandereignissen in Italien. Interaktive Risikokarte, Modellvergleich und Methodik." />
+    <meta name="theme-color" content="#07080b" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      // Apply stored theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var t = localStorage.getItem("wff.theme");
+          if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          document.documentElement.dataset.theme = t;
+          var l = localStorage.getItem("wff.lang");
+          if (l) document.documentElement.lang = l;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>WildFireForecast benötigt JavaScript. / WildFireForecast requires JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

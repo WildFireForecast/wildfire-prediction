@@ -1,0 +1,11 @@
+# Root .gitignore ignores every "lib/" directory (Python packaging) –
+# the website's source folder must stay tracked.
+!src/lib/
+
+node_modules/
+dist/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.vite/
+screenshots/
