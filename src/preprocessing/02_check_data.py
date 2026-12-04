@@ -1,12 +1,24 @@
+"""Prüft die gefilterten Italien-Datensätze auf Konsistenz und Vollständigkeit.
+
+Dieses Skript liest ``positives_italy.csv`` und ``negatives_italy.csv`` aus
+``data/interim/``, kontrolliert Zeitreihenlängen, Duplikate, tägliche
+Datumsabstände sowie fehlende Werte und speichert die Prüfberichte
+(``*_missing_values.csv`` und ``*_samples.csv``) unter ``reports/``.
+"""
+
 from pathlib import Path
 import pandas as pd
 
+# Projektpfade relativ zum Skript definieren und Zielordner sicherstellen.
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "interim"
 REPORTS = ROOT / "reports"
 REPORTS.mkdir(parents=True, exist_ok=True)
 
 for name in ["positives", "negatives"]:
+    # -----------------------------------------------------------------------
+    # 1. Datensatz laden und Zeitreihen-Konsistenz prüfen
+    # -----------------------------------------------------------------------
     df = pd.read_csv(DATA / f"{name}_italy.csv")
     df["time"] = pd.to_datetime(df["time"], errors="raise")
     df = df.sort_values(["sample_id", "time_idx"])
@@ -20,6 +32,9 @@ for name in ["positives", "negatives"]:
         date_steps.notna() & date_steps.ne(pd.Timedelta(days=1))
     ).sum()
 
+    # -----------------------------------------------------------------------
+    # 2. Fehlende Werte und Sample-Übersicht exportieren
+    # -----------------------------------------------------------------------
     missing = pd.DataFrame({
         "missing_count": df.isna().sum(),
         "missing_percent": df.isna().mean().mul(100).round(2),
@@ -37,6 +52,9 @@ for name in ["positives", "negatives"]:
     )
     samples.to_csv(REPORTS / f"{name}_italy_samples.csv")
 
+    # -----------------------------------------------------------------------
+    # 3. Zusammenfassung auf der Konsole ausgeben
+    # -----------------------------------------------------------------------
     print(f"\n--- {name.upper()}: ITALIEN ---")
     print(f"Samples: {len(samples):,}")
     print(f"Zeilen pro Sample: {lengths.min()} bis {lengths.max()}")
