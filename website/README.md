@@ -153,7 +153,7 @@ Diese Punkte werden auf der Website selbst erklärt:
 
 ## Bekannte offene Punkte
 
-* **Teammitglieder:** Im Projektbericht sind die Namen nur als Platzhalter enthalten. Die Website zeigt deshalb keine Namen; sie können in `src/config/site.ts` (`team`) ergänzt werden.
+* **Teammitglieder:** In `src/config/site.ts` (`team`) eingetragen; im Projektbericht stehen sie bisher nur als Platzhalter.
 * **Institution:** `site.institution` übernimmt die Angabe aus dem Projektbericht; bitte vor einer Veröffentlichung prüfen.
 * **Lizenz:** Das Repository enthält keine Lizenzdatei. Die Lizenz des Mesogeos-Datensatzes sollte vor einer öffentlichen Veröffentlichung geprüft und genannt werden.
 

@@ -2,14 +2,13 @@
  * Project facts shown on the website.
  * Only information that is documented in the project files is filled in.
  * Source: docs/WildFireForecast_Projektbericht.docx (title page).
- * Team names are intentionally empty – the report contains only placeholders.
- * Add them here, e.g. team: ["Vorname Nachname", "Vorname Nachname"].
+ * Team names were provided by the project team (the report only contains placeholders).
  */
 export const site = {
   github: "https://github.com/WildFireForecast/wildfire-prediction",
   institution: "Fachhochschule Nordwestschweiz (FHNW)",
   module: "Maschinelles Lernen und wissensbasierte Systeme",
-  team: [] as string[],
+  team: ["Varsan Nanendram", "Sibirnan Gnaneswaran"] as string[],
   defaultModel: "3B" as const,
   data: [
     {
