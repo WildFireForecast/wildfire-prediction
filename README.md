@@ -182,6 +182,8 @@ Die Verzeichnisse sind nach ihrer Funktion gegliedert:
 - `models/`: Gespeicherte Modelle und Preprocessing-Objekte.
 - `reports/`: Validierungskennzahlen, Grafiken und Tuning-Ergebnisse.
 - `docs/`: Wissenschaftlicher Projektbericht.
+- `.github/workflows/`: Automatisierte GitHub-Actions-Workflows (z. B. Deployment der Website).
+- `website/`: Quellcode der interaktiven zweisprachigen Projektwebsite.
 
 ## 5. Projektstatus
 
