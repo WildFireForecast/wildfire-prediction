@@ -141,6 +141,8 @@ WildFireForecast/
 ├── src/
 │   ├── preprocessing/
 │   ├── validation_checks/
+│   ├── evaluation/
+│   │   └── final_test/
 │   └── models/
 │       ├── logistic_regression/
 │       ├── xgboost/
@@ -155,22 +157,53 @@ WildFireForecast/
 │   ├── xgboost/
 │   │   ├── baseline/
 │   │   └── tuned/
-│   └── lstm/
+│   ├── lstm/
+│   │   ├── baseline/
+│   │   └── tuned/
+│   └── transformer/
 │       ├── baseline/
 │       └── tuned/
 ├── reports/
+│   ├── final_test/
+│   │   └── figures/
+│   ├── model_comparison/
+│   ├── validation_checks/
 │   ├── logistic_regression/
 │   │   └── baseline/
 │   ├── xgboost/
 │   │   ├── baseline_2A/
 │   │   ├── baseline_2B/
 │   │   └── tuning/
-│   └── lstm/
+│   ├── lstm/
+│   │   ├── baseline/
+│   │   └── tuning/
+│   └── transformer/
 │       ├── baseline/
 │       └── tuning/
 ├── docs/
 │   └── WildFireForecast_Projektbericht.docx
 ├── website/
+│   ├── deploy/
+│   ├── public/
+│   │   └── data/
+│   │       └── sequences/
+│   ├── scripts/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── config/
+│   │   ├── features/
+│   │   │   ├── charts/
+│   │   │   ├── explorer/
+│   │   │   ├── map/
+│   │   │   └── tour/
+│   │   ├── i18n/
+│   │   │   └── locales/
+│   │   ├── lib/
+│   │   ├── pages/
+│   │   └── styles/
+│   └── tests/
+│       ├── e2e/
+│       └── unit/
 ├── LICENSE
 ├── README.md
 └── requirements.txt
@@ -181,6 +214,7 @@ Die Verzeichnisse sind nach ihrer Funktion gegliedert:
 - `data/`: Originaldaten, Zwischenstände und vorbereitete Datensätze.
 - `src/preprocessing/`: Datenfilterung und Aufbereitung.
 - `src/validation_checks/`: Prüfungen der Daten und Zielvariablen.
+- `src/evaluation/`: Modellvergleiche und finale Testauswertung.
 - `src/models/`: Training, Analyse und Hyperparameter-Tuning.
 - `models/`: Gespeicherte Modelle und Preprocessing-Objekte.
 - `reports/`: Validierungskennzahlen, Grafiken und Tuning-Ergebnisse.
