@@ -145,7 +145,9 @@ WildFireForecast/
 │       ├── logistic_regression/
 │       ├── xgboost/
 │       │   └── tuning/
-│       └── lstm/
+│       ├── lstm/
+│       │   └── tuning/
+│       └── transformer/
 │           └── tuning/
 ├── models/
 │   ├── logistic_regression/
@@ -169,6 +171,7 @@ WildFireForecast/
 ├── docs/
 │   └── WildFireForecast_Projektbericht.docx
 ├── website/
+├── LICENSE
 ├── README.md
 └── requirements.txt
 ```
