@@ -2,13 +2,27 @@
  * Project facts shown on the website.
  * Only information that is documented in the project files is filled in.
  * Source: docs/WildFireForecast_Projektbericht.docx (title page).
- * Team names were provided by the project team (the report only contains placeholders).
+ * Team names, profiles, programme and cohort were provided by the project team (the report only contains placeholders).
  */
 export const site = {
   github: "https://github.com/WildFireForecast/wildfire-prediction",
   institution: "Fachhochschule Nordwestschweiz (FHNW)",
   module: "Maschinelles Lernen und wissensbasierte Systeme",
-  team: ["Varsan Nanendram", "Sibirnan Gnaneswaran"] as string[],
+  programme: "BSc Business Artificial Intelligence",
+  location: "Olten",
+  cohort: "BAI TZ/25",
+  team: [
+    {
+      name: "Varsan Nanendram",
+      linkedin: "https://www.linkedin.com/in/varsan-nanendram-a82455256/",
+      github: "https://github.com/vnanendram",
+    },
+    {
+      name: "Sibirnan Gnaneswaran",
+      linkedin: "https://www.linkedin.com/in/sibirnan-gnaneswaran-8512942a4/",
+      github: "https://github.com/sibirnan",
+    },
+  ] as { name: string; linkedin?: string; github?: string }[],
   defaultModel: "3B" as const,
   data: [
     {

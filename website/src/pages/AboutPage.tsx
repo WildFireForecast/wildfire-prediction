@@ -1,5 +1,5 @@
 import { ArrowUpRight, BookOpen, Check, Database, GraduationCap, Terminal, Users } from "lucide-react";
-import { GithubIcon } from "../components/icons";
+import { GithubIcon, LinkedinIcon } from "../components/icons";
 import { useData } from "../lib/DataContext";
 import { useI18n } from "../i18n/useI18n";
 import { useFormat } from "../lib/format";
@@ -58,6 +58,16 @@ export default function AboutPage() {
                 <dd className="text-fg-2">{site.institution}</dd>
               </div>
               <div>
+                <dt className="text-[12px] text-faint">{d.about.contextProgramme}</dt>
+                <dd className="text-fg-2">
+                  {site.programme} · {site.location}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[12px] text-faint">{d.about.contextCohort}</dt>
+                <dd className="text-fg-2">{site.cohort}</dd>
+              </div>
+              <div>
                 <dt className="text-[12px] text-faint">{d.about.contextModule}</dt>
                 <dd className="text-fg-2">{site.module}</dd>
               </div>
@@ -65,7 +75,46 @@ export default function AboutPage() {
                 <dt className="flex items-center gap-1.5 text-[12px] text-faint">
                   <Users size={13} /> {d.about.contextTeam}
                 </dt>
-                <dd className="text-fg-2">{site.team.length ? site.team.join(" · ") : d.about.teamPending}</dd>
+                {site.team.length ? (
+                  <dd className="mt-1.5">
+                    <ul className="space-y-2">
+                      {site.team.map((m) => (
+                        <li key={m.name} className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                          <span className="text-fg-2">{m.name}</span>
+                          <span className="flex items-center gap-1.5">
+                            {m.linkedin && (
+                              <a
+                                href={m.linkedin}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label={f(d.about.linkedinOf, { name: m.name })}
+                                title={f(d.about.linkedinOf, { name: m.name })}
+                                className="grid size-7 place-items-center rounded-lg border border-line text-muted transition-colors hover:border-fire-ink hover:text-fg"
+                              >
+                                <LinkedinIcon size={13} />
+                              </a>
+                            )}
+                            {m.github && (
+                              <a
+                                href={m.github}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label={f(d.about.githubOf, { name: m.name })}
+                                title={f(d.about.githubOf, { name: m.name })}
+                                className="grid size-7 place-items-center rounded-lg border border-line text-muted transition-colors hover:border-fire-ink hover:text-fg"
+                              >
+                                <GithubIcon size={13} />
+                              </a>
+                            )}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-2 text-[12.5px] text-faint">{d.about.teamJoint}</p>
+                  </dd>
+                ) : (
+                  <dd className="text-fg-2">{d.about.teamPending}</dd>
+                )}
               </div>
             </dl>
           </div>
