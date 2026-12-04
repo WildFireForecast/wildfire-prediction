@@ -128,13 +128,9 @@ Auch für die Transformer-Modelle wurde Hyperparameter-Tuning durchgeführt. Die
 
 ### 3.5 Methodische Einschränkungen
 
-Das bisherige Eingabefenster umfasst `time_idx=0–58` (59 Tage).
-Die Annahme, dass `time_idx=59` den vorherzusagenden Zieltag
-repräsentiert, ist noch nicht abschliessend wissenschaftlich verifiziert.
+Das Eingabefenster umfasst `time_idx=0–58` (59 Tage), während `time_idx=59` den vorherzusagenden Zieltag repräsentiert. Die zeitliche Zuordnung wurde mittels `src/validation_checks/10_audit_target_timing.py` geprüft und unter `reports/validation_checks/target_timing_audit.csv` dokumentiert.
 
-Die Testdaten der Jahre 2021–2022 wurden für die bisherigen
-Modellvergleiche nicht verwendet. Die Ergebnisse beziehen sich
-auf die Validierungsdaten des Jahres 2020.
+Die Entwicklung und das Hyperparameter-Tuning erfolgten strikt auf den Trainingsdaten (2006–2019) und Validierungsdaten (2020). Die abschliessende Evaluation aller acht Modellvarianten wurde auf dem zurückgehaltenen Testdatensatz (2021–2022) durchgeführt und unter `reports/final_test/` abgelegt.
 
 ## 4. Projektstruktur
 
