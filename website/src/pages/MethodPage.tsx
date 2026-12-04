@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertTriangle, BarChart3, BrainCircuit, CheckCircle2, Database, Filter, FlaskConical, GitBranch, Layers, Lock, Map as MapIcon, Target } from "lucide-react";
 import { useData } from "../lib/DataContext";
@@ -394,20 +394,35 @@ function Features() {
   return (
     <Container className="py-14">
       <SectionHeader title={d.method.featuresTitle} lead={d.method.featuresLead} />
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <p className="-mt-4 mb-6 max-w-3xl text-[13px] leading-relaxed text-faint">{d.method.featureNote}</p>
+      <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
         {(Object.keys(groups) as (keyof typeof groups)[]).map((g) => (
-          <div key={g} className={cx("rounded-2xl border border-line p-5", g === "engineered" && "sm:col-span-2 lg:col-span-2", g === "lst" && "border-amber/40")}>
+          <div key={g} className={cx("rounded-2xl border border-line p-5", g === "engineered" && "md:col-span-2 lg:col-span-3", g === "lst" && "border-amber/40")}>
             <div className="mb-3 flex items-center justify-between">
               <h3 className="text-[14px] font-semibold">{d.method.featureGroups[g]}</h3>
               <span className="font-mono text-[11px] text-faint">{groups[g].length}</span>
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {groups[g].map((f) => (
-                <code key={f} className="rounded-md bg-surface-2 px-1.5 py-0.5 text-[11px] text-fg-2">
-                  {f}
-                </code>
-              ))}
-            </div>
+            <dl className={cx("grid gap-y-2", g === "engineered" ? "gap-x-8 md:grid-cols-2" : "grid-cols-[max-content_minmax(0,1fr)] gap-x-3")}>
+              {groups[g].map((f) => {
+                const term = (
+                  <dt>
+                    <code className="rounded-md bg-surface-2 px-1.5 py-0.5 text-[11px] text-fg-2">{f}</code>
+                  </dt>
+                );
+                const desc = <dd className="min-w-0 hyphens-auto break-words text-[12.5px] leading-snug text-muted">{(d.method.featureDesc as Record<string, string>)[f] ?? ""}</dd>;
+                return g === "engineered" ? (
+                  <div key={f} className="grid grid-cols-[9.5rem_minmax(0,1fr)] items-baseline gap-x-3">
+                    {term}
+                    {desc}
+                  </div>
+                ) : (
+                  <Fragment key={f}>
+                    {term}
+                    {desc}
+                  </Fragment>
+                );
+              })}
+            </dl>
           </div>
         ))}
       </div>

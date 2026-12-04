@@ -49,3 +49,16 @@ describe("translations", () => {
     );
   });
 });
+
+describe("feature descriptions", () => {
+  it("every model feature has a description in both languages", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { resolve } = await import("node:path");
+    const models = JSON.parse(readFileSync(resolve(__dirname, "../../public/data/models.json"), "utf8")) as { features: string[] }[];
+    const all = new Set(models.flatMap((m) => m.features));
+    for (const f of all) {
+      expect((de.method.featureDesc as Record<string, string>)[f], `de ${f}`).toBeTruthy();
+      expect((en.method.featureDesc as Record<string, string>)[f], `en ${f}`).toBeTruthy();
+    }
+  });
+});
