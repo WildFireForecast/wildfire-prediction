@@ -1,12 +1,23 @@
+"""Erstellt die vorläufigen 59-Tage-Eingabesequenzen für Train, Validation und Test.
+
+Dieses Skript verknüpft die gefilterten Italien-Datensätze aus ``data/interim/``
+mit dem Split-Manifest (``data/processed/sample_split.csv``), prüft die
+Vollständigkeit der 60-Tage-Zeitreihen, trennt den Zieltag (``time_idx=59``)
+ab und speichert die täglichen Eingabesequenzen (``time_idx=0–58``) sowie
+``input_config.json`` unter ``data/processed/provisional/``.
+"""
+
 from pathlib import Path
 import json
 import pandas as pd
 
+# Projektpfade relativ zum Skript definieren und Zielordner sicherstellen.
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "interim"
 OUT = ROOT / "data" / "processed" / "provisional"
 OUT.mkdir(parents=True, exist_ok=True)
 
+# 27 Umwelt-, Wetter-, Gelände- und Landnutzungsmerkmale für die Modellierung.
 FEATURES = [
     "aspect", "curvature", "d2m", "dem", "lai",
     "lst_day", "lst_night", "ndvi", "rh",
@@ -18,6 +29,9 @@ FEATURES = [
     "lc_wetland", "population",
 ]
 
+# ---------------------------------------------------------------------------
+# 1. Split-Manifest und gefilterte Italien-Daten laden und zusammenführen
+# ---------------------------------------------------------------------------
 manifest = pd.read_csv(
     ROOT / "data" / "processed" / "sample_split.csv"
 )
@@ -43,6 +57,9 @@ data = data.merge(
     validate="many_to_one",
 )
 
+# ---------------------------------------------------------------------------
+# 2. Integrität prüfen und Eingabefenster (time_idx 0–58) extrahieren
+# ---------------------------------------------------------------------------
 if set(data["sample_id"]) != set(manifest["sample_id"]):
     raise ValueError("Nicht alle vorgesehenen Samples wurden gefunden.")
 
@@ -63,6 +80,9 @@ steps = inputs.groupby("sample_id")["time"].diff().dropna()
 if not steps.eq(pd.Timedelta(days=1)).all():
     raise ValueError("Die Eingabezeitreihen sind nicht täglich lückenlos.")
 
+# ---------------------------------------------------------------------------
+# 3. Sequenzen pro Split und Konfigurationsdatei speichern
+# ---------------------------------------------------------------------------
 print("\nVorläufige Eingabedaten:")
 for split in ["train", "validation", "test"]:
     subset = inputs.loc[inputs["split"].eq(split)].copy()
