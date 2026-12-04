@@ -1,12 +1,26 @@
+"""Erstellt tabellarische Baseline-Datensätze aus dem letzten Eingabetag.
+
+Dieses Skript liest die 59-Tage-Sequenzen (``*_sequences.csv``) sowie
+``input_config.json`` aus ``data/processed/provisional/``, extrahiert pro
+Sample den letzten Eingabetag (``time_idx=58``), prüft die Übereinstimmung
+mit ``sample_split.csv`` und speichert die Feature-Tabellen (mit und ohne
+LST-Merkmale), Zielvariablen, Metadaten sowie ``baseline_config.json`` unter
+``data/processed/provisional/baseline/``.
+"""
+
 from pathlib import Path
 import json
 import pandas as pd
 
+# Projektpfade relativ zum Skript definieren und Zielordner sicherstellen.
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "processed" / "provisional"
 OUT = DATA / "baseline"
 OUT.mkdir(parents=True, exist_ok=True)
 
+# ---------------------------------------------------------------------------
+# 1. Eingabekonfiguration und Split-Manifest laden
+# ---------------------------------------------------------------------------
 config = json.loads(
     (DATA / "input_config.json").read_text(encoding="utf-8")
 )
@@ -19,6 +33,9 @@ manifest = pd.read_csv(
     ROOT / "data" / "processed" / "sample_split.csv"
 )
 
+# ---------------------------------------------------------------------------
+# 2. Letzten Eingabetag pro Split extrahieren, validieren und exportieren
+# ---------------------------------------------------------------------------
 for split in ["train", "validation", "test"]:
     df = pd.read_csv(
         DATA / f"{split}_sequences.csv",
@@ -72,6 +89,9 @@ for split in ["train", "validation", "test"]:
         f"ohne LST: {X_without_lst.shape[1]} Merkmale"
     )
 
+# ---------------------------------------------------------------------------
+# 3. Baseline-Konfiguration dokumentieren und speichern
+# ---------------------------------------------------------------------------
 description = {
     "status": "provisional",
     "input_time_index": last_input_index,
