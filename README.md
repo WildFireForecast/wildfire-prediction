@@ -237,17 +237,16 @@ Folgende Arbeiten wurden bereits durchgeführt:
 
 - Geografische Eingrenzung auf Italien.
 - Datenbereinigung und zeitliche Aufteilung.
+- Prüfung und Audit der zeitlichen Zielzuordnung (`target_timing_audit`).
 - Entwicklung und Validierung der logistischen Regressionsmodelle 1A und 1B.
-- Entwicklung und Validierung der XGBoost-Modelle 2A und 2B.
-- Entwicklung und Validierung der LSTM-Modelle 3A und 3B.
-- Hyperparameter-Tuning für XGBoost und LSTM.
-- Umstrukturierung der Modell- und Ergebnisordner.
-- Prüfung der gespeicherten Modellartefakte auf Ladefähigkeit.
+- Entwicklung, Validierung und Hyperparameter-Tuning der XGBoost-Modelle 2A und 2B.
+- Entwicklung, Validierung und Hyperparameter-Tuning der LSTM-Modelle 3A und 3B.
+- Entwicklung, Validierung und Hyperparameter-Tuning der Transformer-Modelle 4A und 4B.
+- Umstrukturierung der Modell- und Ergebnisordner sowie Prüfung der gespeicherten Modellartefakte auf Ladefähigkeit.
+- Finale Modellevaluation aller acht Modellvarianten auf dem zurückgehaltenen Testdatensatz (2021–2022).
+- Entwicklung und Deployment der interaktiven zweisprachigen Projektwebsite (GitHub Pages).
 
-Noch ausstehend sind insbesondere die abschliessende Prüfung
-der zeitlichen Zielzuordnung, die finale Modellevaluation
-auf dem zurückgehaltenen Testdatensatz und die wissenschaftliche
-Gesamtinterpretation der Ergebnisse.
+Noch ausstehend ist insbesondere die abschliessende wissenschaftliche Gesamtinterpretation im Projektbericht.
 
 ## 6. Projektdokumentation
 
