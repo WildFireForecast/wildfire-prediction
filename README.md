@@ -208,3 +208,12 @@ Gesamtinterpretation der Ergebnisse.
 Der ausführliche Projektbericht befindet sich im Ordner `docs/`. Dort werden die Datenquellen, Entscheidungen, methodischen Überlegungen und bisherigen Resultate dokumentiert.
 
 Der Bericht wird während der weiteren Projektentwicklung ergänzt.
+
+## 7. Lokales Setup
+
+Um das Projekt lokal auszuführen, gehe wie folgt vor:
+
+```bash
+git clone [https://github.com/WildFireForecast/wildfire-prediction.git](https://github.com/WildFireForecast/wildfire-prediction.git)
+cd wildfire-prediction
+python -m venv .venv
