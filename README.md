@@ -6,7 +6,7 @@
 
 Im Projekt WildFireForecast untersuchen wir, ob sich Waldbrandereignisse anhand historischer Wetter-, Vegetations-, Gelände- und Umweltdaten mit Machine Learning vorhersagen lassen.
 
-Dafür entwickeln und vergleichen wir fünf unterschiedliche Machine-Learning-Modelle. Unser Ziel ist es, herauszufinden, wie gut die Modelle zwischen positiven und negativen Waldbrand-Samples unterscheiden können und welche Einflussgrössen für die Vorhersagen relevant sind.
+Dafür entwickeln und vergleichen wir sechs Modellvarianten aus drei Modellfamilien. Unser Ziel ist es, herauszufinden, wie gut die Modelle zwischen positiven und negativen Waldbrand-Samples unterscheiden können und welche Einflussgrössen für die Vorhersagen relevant sind.
 
 Wir haben uns bewusst auf **Italien** beschränkt, um das Projekt überschaubar zu halten und die verschiedenen Modelle auf einer gemeinsamen Datengrundlage vergleichen zu können.
 
