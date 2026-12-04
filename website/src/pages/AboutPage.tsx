@@ -89,6 +89,17 @@ export default function AboutPage() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 text-[12.5px] leading-relaxed text-muted">
+                {d.about.dataLicence}{" "}
+                <a
+                  href="https://creativecommons.org/licenses/by/4.0/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline decoration-line underline-offset-2 hover:text-fg"
+                >
+                  CC BY 4.0
+                </a>
+              </p>
             </div>
             <div className="rounded-2xl border border-line p-6">
               <h3 className="text-[15px] font-semibold">{d.about.toolsTitle}</h3>

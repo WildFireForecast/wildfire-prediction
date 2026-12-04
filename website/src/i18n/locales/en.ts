@@ -631,6 +631,8 @@ const en: Dict = {
     teamPending: "Two-person project team",
     sourcesTitle: "Data and references",
     dataTitle: "Data sources",
+    dataLicence:
+      "The Zenodo dataset is licensed under CC BY 4.0. For this project it was filtered to Italy and processed by the project team; the website shows model results derived from it.",
     refsTitle: "Literature",
     toolsTitle: "Software",
     reproTitle: "Reproducibility",

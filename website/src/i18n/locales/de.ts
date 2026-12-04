@@ -632,6 +632,8 @@ const de = {
     teamPending: "Zweiköpfiges Projektteam",
     sourcesTitle: "Daten und Referenzen",
     dataTitle: "Datenquellen",
+    dataLicence:
+      "Der Zenodo-Datensatz steht unter der Lizenz CC BY 4.0. Für dieses Projekt wurde er auf Italien gefiltert und vom Projektteam aufbereitet; die Website zeigt daraus abgeleitete Modellergebnisse.",
     refsTitle: "Literatur",
     toolsTitle: "Software",
     reproTitle: "Reproduzierbarkeit",
