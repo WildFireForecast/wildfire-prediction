@@ -1,3 +1,11 @@
+"""Filtert die Rohdaten auf geografische Samples innerhalb Italiens.
+
+Dieses Skript lädt bei Bedarf die Ländergrenzen von Eurostat/GISCO (EPSG:4326),
+prüft die Vollständigkeit der 60-Tage-Zeitreihen in ``positives.csv`` und
+``negatives.csv`` und speichert die gefilterten Datensätze sowie eine
+Zusammenfassung unter ``data/interim/``.
+"""
+
 from pathlib import Path
 from urllib.request import urlopen
 import ssl
@@ -17,6 +25,9 @@ BORDERS = RAW / "boundaries"
 OUT.mkdir(parents=True, exist_ok=True)
 BORDERS.mkdir(parents=True, exist_ok=True)
 
+# ---------------------------------------------------------------------------
+# 1. Landesgrenzen von Italien laden und prüfen
+# ---------------------------------------------------------------------------
 # Eurostat/GISCO: Ländergrenzen 2024, Massstab 1:1 Mio.,
 # Koordinatensystem WGS84 (EPSG:4326).
 URL = (
@@ -57,6 +68,9 @@ if italy_shape.is_empty or not italy_shape.is_valid:
     encoding="utf-8",
 )
 
+# ---------------------------------------------------------------------------
+# 2. Rohdaten einlesen, validieren und auf Italien filtern
+# ---------------------------------------------------------------------------
 summary = []
 
 for name in ["positives", "negatives"]:
@@ -118,6 +132,9 @@ for name in ["positives", "negatives"]:
         "rows_italy": len(result),
     })
 
+# ---------------------------------------------------------------------------
+# 3. Zusammenfassung der Filterung speichern
+# ---------------------------------------------------------------------------
 pd.DataFrame(summary).to_csv(
     OUT / "italy_filter_summary.csv", index=False
 )
