@@ -131,6 +131,8 @@ auf die Validierungsdaten des Jahres 2020.
 
 ```text
 WildFireForecast/
+├── .github/
+│   └── workflows/
 ├── data/
 │   ├── raw/
 │   ├── interim/
@@ -152,7 +154,8 @@ WildFireForecast/
 │   │   ├── baseline/
 │   │   └── tuned/
 │   └── lstm/
-│       └── baseline/
+│       ├── baseline/
+│       └── tuned/
 ├── reports/
 │   ├── logistic_regression/
 │   │   └── baseline/
@@ -165,6 +168,7 @@ WildFireForecast/
 │       └── tuning/
 ├── docs/
 │   └── WildFireForecast_Projektbericht.docx
+├── website/
 ├── README.md
 └── requirements.txt
 ```
