@@ -1,11 +1,11 @@
 import { Fragment, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { AlertTriangle, BarChart3, BrainCircuit, CheckCircle2, Database, Filter, FlaskConical, GitBranch, Layers, Lock, Map as MapIcon, Target } from "lucide-react";
+import { AlertTriangle, BarChart3, BrainCircuit, CheckCircle2, Database, Filter, FlaskConical, GitBranch, Info, Layers, Lock, Map as MapIcon, Target } from "lucide-react";
 import { useData } from "../lib/DataContext";
 import { useSettings, useReducedMotion } from "../lib/settings";
 import { useI18n } from "../i18n/useI18n";
 import { useFormat } from "../lib/format";
-import { Badge, Container, Reveal, SectionHeader, cx } from "../components/ui";
+import { Container, Reveal, SectionHeader, cx } from "../components/ui";
 import type { Family } from "../lib/data";
 
 const STEP_ICONS = [Database, Filter, GitBranch, BrainCircuit, FlaskConical, Target, MapIcon];
@@ -166,6 +166,7 @@ function SplitTimeline() {
 /* ================================================================== */
 function WindowGraphic() {
   const { d } = useI18n();
+  const sci = useSettings().detail === "scientific";
   const reduced = useReducedMotion();
   const days = Array.from({ length: 60 }, (_, i) => i);
   return (
@@ -198,14 +199,12 @@ function WindowGraphic() {
             {d.method.windowTarget}
           </span>
         </div>
-        <div className="mt-6 flex items-start gap-3 rounded-xl border border-[color-mix(in_oklab,var(--amber)_40%,transparent)] bg-[color-mix(in_oklab,var(--amber)_9%,transparent)] p-4 text-[13.5px] leading-relaxed text-fg-2">
-          <AlertTriangle size={17} className="mt-0.5 shrink-0 text-amber" />
-          <span>
-            <Badge tone="neutral" className="mb-1.5 mr-2">
-              {d.common.notVerified}
-            </Badge>
+        <div className="mt-6 flex items-start gap-2.5 rounded-lg border border-line bg-surface-2/40 px-4 py-3 text-[13px] leading-relaxed text-muted">
+          <Info size={15} className="mt-[3px] shrink-0 text-faint" />
+          <p>
             {d.method.windowCaveat}
-          </span>
+            {sci && <> {d.method.windowCaveatDetail}</>}
+          </p>
         </div>
         <p className="mt-5 text-[13.5px] leading-relaxed text-muted">{d.method.windowModels}</p>
         <div className="mt-6 grid gap-4 border-t border-line pt-6 md:grid-cols-2">
