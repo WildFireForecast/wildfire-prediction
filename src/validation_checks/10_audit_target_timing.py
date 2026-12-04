@@ -1,12 +1,25 @@
+"""Erstellt ein Audit zur zeitlichen Zuordnung der Brandereignisse pro Sample.
+
+Dieses Skript prüft für jedes Sample aus ``positives_italy.csv`` und
+``negatives_italy.csv`` unter ``data/interim/``, ob ``burned_areas`` oder
+``ignition_points`` bereits vor dem Zieltag (``time_idx < 59``) oder am
+Zieltag (``time_idx == 59``) auftreten und ob ``burned_area_has`` über alle
+60 Tage konstant bleibt. Der Audit-Bericht wird als
+``reports/validation_checks/target_timing_audit.csv`` gespeichert.
+"""
 
 from pathlib import Path
 import pandas as pd
 
+# Projektpfade relativ zum Skript definieren und Zielordner sicherstellen.
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "interim"
 REPORTS = ROOT / "reports" / "validation_checks"
 REPORTS.mkdir(parents=True, exist_ok=True)
 
+# ---------------------------------------------------------------------------
+# 1. Datensätze laden und zeitliche Brandzuordnung pro Sample prüfen
+# ---------------------------------------------------------------------------
 records = []
 
 for source, label in [("positives", 1), ("negatives", 0)]:
@@ -67,6 +80,9 @@ for source, label in [("positives", 1), ("negatives", 0)]:
 
         records.append(result)
 
+# ---------------------------------------------------------------------------
+# 2. Audit-Bericht als CSV speichern
+# ---------------------------------------------------------------------------
 report = pd.DataFrame(records)
 
 report.to_csv(
@@ -74,6 +90,9 @@ report.to_csv(
     index=False
 )
 
+# ---------------------------------------------------------------------------
+# 3. Zusammenfassung pro Klasse auf der Konsole ausgeben
+# ---------------------------------------------------------------------------
 print("\n=== TARGET TIMING AUDIT ===")
 print("Samples insgesamt:", len(report))
 
@@ -99,4 +118,3 @@ for label in [0, 1]:
 
 print("\nBericht gespeichert:")
 print(REPORTS / "target_timing_audit.csv")
-
