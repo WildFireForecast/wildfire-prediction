@@ -214,6 +214,6 @@ Der Bericht wird während der weiteren Projektentwicklung ergänzt.
 Um das Projekt lokal auszuführen, gehe wie folgt vor:
 
 ```bash
-git clone [https://github.com/WildFireForecast/wildfire-prediction.git](https://github.com/WildFireForecast/wildfire-prediction.git)
+git clone https://github.com/WildFireForecast/wildfire-prediction.git
 cd wildfire-prediction
 python -m venv .venv
