@@ -1,10 +1,20 @@
+"""Prüft die Brandindikatoren am Zieltag (time_idx=59) für positive und negative Samples.
+
+Dieses Skript liest die brandbezogenen Spalten (``ignition_points``,
+``burned_areas``, ``burned_area_has``) aus ``positives_italy.csv`` und
+``negatives_italy.csv`` unter ``data/interim/``, filtert auf den Zieltag
+(``time_idx=59``) und gibt pro Klasse aus, wie viele Samples positive,
+keine positiven oder fehlende Brandwerte aufweisen.
+"""
 
 from pathlib import Path
 import pandas as pd
 
+# Projektpfad und Eingabeordner relativ zum Skript definieren.
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "interim"
 
+# Relevante Spalten für die Überprüfung der Zieltag-Labels.
 columns = [
     "sample_id",
     "time_idx",
@@ -13,6 +23,9 @@ columns = [
     "burned_area_has",
 ]
 
+# ---------------------------------------------------------------------------
+# 1. Positive und negative Datensätze laden und Zieltag (time_idx=59) prüfen
+# ---------------------------------------------------------------------------
 for name in ["positives", "negatives"]:
     df = pd.read_csv(
         DATA / f"{name}_italy.csv",
@@ -31,6 +44,9 @@ for name in ["positives", "negatives"]:
     print("Samples mit Zieltag 59:",
           target["sample_id"].nunique())
 
+    # -----------------------------------------------------------------------
+    # 2. Brandspalten am Zieltag einzeln auswerten
+    # -----------------------------------------------------------------------
     for col in [
         "ignition_points",
         "burned_areas",
