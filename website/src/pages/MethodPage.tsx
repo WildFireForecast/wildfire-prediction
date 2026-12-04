@@ -12,8 +12,6 @@ const STEP_ICONS = [Database, Filter, GitBranch, BrainCircuit, FlaskConical, Tar
 
 export default function MethodPage() {
   const { d } = useI18n();
-  const { detail } = useSettings();
-  const sci = detail === "scientific";
   return (
     <div className="pb-10">
       <Container className="pb-6 pt-14 md:pt-20">
@@ -27,7 +25,7 @@ export default function MethodPage() {
       <SplitTimeline />
       <WindowGraphic />
       <Architectures />
-      {sci && <Features />}
+      <Features />
       <Leakage />
       <Limitations />
     </div>
