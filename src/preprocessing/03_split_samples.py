@@ -1,11 +1,25 @@
+"""Erstellt die zeitliche Aufteilung der Italien-Samples in Train, Validation und Test.
+
+Dieses Skript fasst ``positives_italy.csv`` und ``negatives_italy.csv`` aus
+``data/interim/`` zu einem Sample-Manifest zusammen, weist die Teilmengen
+anhand des Endjahres zu (Train: 2006–2019, Validation: 2020, Test: 2021–2022)
+und schliesst Zeitreihen aus, die eine Split-Grenze überschreiten. Die
+Ergebnisse werden unter ``data/processed/`` als ``sample_split.csv`` und
+``samples_excluded_split_boundary.csv`` gespeichert.
+"""
+
 from pathlib import Path
 import pandas as pd
 
+# Projektpfade relativ zum Skript definieren und Zielordner sicherstellen.
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "interim"
 OUT = ROOT / "data" / "processed"
 OUT.mkdir(parents=True, exist_ok=True)
 
+# ---------------------------------------------------------------------------
+# 1. Gefilterte Samples laden und zu einem Manifest zusammenführen
+# ---------------------------------------------------------------------------
 parts = []
 
 for name, label in [("positives", 1), ("negatives", 0)]:
@@ -34,6 +48,9 @@ if manifest["sample_id"].duplicated().any():
 if not manifest["rows"].eq(60).all():
     raise ValueError("Nicht jedes Sample enthält 60 Zeilen.")
 
+# ---------------------------------------------------------------------------
+# 2. Zeitliche Aufteilung (Train, Validation, Test) zuweisen
+# ---------------------------------------------------------------------------
 years = manifest["end_date"].dt.year
 
 if not years.between(2006, 2022).all():
@@ -43,6 +60,9 @@ manifest["split"] = "train"
 manifest.loc[years.eq(2020), "split"] = "validation"
 manifest.loc[years.ge(2021), "split"] = "test"
 
+# ---------------------------------------------------------------------------
+# 3. Grenzüberschreitende Zeitreihen identifizieren und ausschliessen
+# ---------------------------------------------------------------------------
 # Prüfen, ob Zeitreihen über die Grenzen der Teilmengen reichen.
 crossing = (
     (
@@ -82,6 +102,9 @@ manifest = manifest.loc[~crossing].copy()
 if manifest.empty:
     raise ValueError("Nach der Bereinigung sind keine Samples übrig.")
 
+# ---------------------------------------------------------------------------
+# 4. Bereinigtes Split-Manifest speichern und Übersicht ausgeben
+# ---------------------------------------------------------------------------
 manifest = manifest.sort_values(["end_date", "sample_id"])
 manifest.to_csv(OUT / "sample_split.csv", index=False)
 
