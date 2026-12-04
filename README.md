@@ -117,7 +117,16 @@ werden gemeinsam gespeichert.
 Auch für die LSTM-Modelle wurde Hyperparameter-Tuning durchgeführt.
 Die zugehörigen Ergebnisse werden unter `reports/lstm/tuning/` abgelegt.
 
-### 3.4 Methodische Einschränkungen
+### 3.4 Transformer
+
+- **Modell 4A:** Transformer ohne die Merkmale `lst_day` und `lst_night`.
+- **Modell 4B:** Transformer mit diesen beiden Merkmalen.
+
+Die Transformer-Modelle verarbeiten wie die LSTM-Modelle Eingabesequenzen mit 59 Zeitschritten. Die trainierten Modellgewichte und zugehörigen Preprocessing-Objekte werden unter `models/transformer/` gespeichert.
+
+Auch für die Transformer-Modelle wurde Hyperparameter-Tuning durchgeführt. Die zugehörigen Ergebnisse werden unter `reports/transformer/tuning/` abgelegt.
+
+### 3.5 Methodische Einschränkungen
 
 Das bisherige Eingabefenster umfasst `time_idx=0–58` (59 Tage).
 Die Annahme, dass `time_idx=59` den vorherzusagenden Zieltag
